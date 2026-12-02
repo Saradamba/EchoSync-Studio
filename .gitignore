@@ -1,0 +1,28 @@
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+venv-*/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# Temporary files
+temp/
+*.tmp
+
+# Uploaded and generated media
+uploads/*
+outputs/*
+
+# Large AI model weights
+*.pth
+*.pt
+
+# macOS
+.DS_Store
+models/Wav2Lip/
