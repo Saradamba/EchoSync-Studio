@@ -1,78 +1,209 @@
-# 🎬 EchoSync Studio – AI Lip-Sync Application
+# EchoSync Studio – AI-Powered Lip-Sync Application
 
-**An AI-powered application for synchronizing video lip movements with a supplied audio track using Deep Learning.**
+## 1. Project Title
 
-## 📌 Project Overview
+**EchoSync Studio – AI-Powered Lip-Sync Application**
 
-EchoSync Studio is an AI-based web application that automatically synchronizes a person's lip movements in a video with a given audio track. It uses the pre-trained **Wav2Lip deep learning model** to generate realistic mouth movements that correspond to the supplied speech.
+## 2. Project Description
 
-The application is built using Python and Streamlit, providing a simple and interactive interface where users can upload their own video and audio files or select sample media files.
+EchoSync Studio is an AI-powered web application that synchronizes the lip movements of a person in a video with a given audio track. It uses the pre-trained **Wav2Lip deep learning model** to generate realistic lip-synchronized videos.
 
-The entire processing workflow runs locally. Once the synchronization process is completed, users can preview and download the generated video in MP4 format.
+The application provides a simple and user-friendly interface built using Streamlit. Users can upload their own video and audio files or select sample files to test the application. After processing, they can preview and download the generated video.
 
-## 🎯 Problem Statement
+The main goal of this project is to make AI-based lip synchronization easier and more accessible through a web interface.
 
-Synchronizing lip movements with audio is a common challenge in video editing, dubbing, and multimedia production. Manual synchronization requires considerable time, editing skills, and effort.
+## 3. Problem Statement
 
-EchoSync Studio addresses this problem by using artificial intelligence to automatically generate lip movements that match an external audio recording, reducing the need for manual video editing.
+Creating videos in which a person's lip movements accurately match an audio track can be difficult and time-consuming when performed manually.
 
-## ✨ Key Features
+Traditional video editing requires technical skills, detailed editing, and significant effort to synchronize speech with facial movements.
 
-- **AI-Powered Lip Synchronization:** Uses the Wav2Lip model to synchronize facial mouth movements with audio.
+This project addresses the problem by using artificial intelligence and deep learning to automate the lip-sync process. It reduces manual editing effort and provides a simple way to generate synchronized videos.
+
+## 4. Objectives
+
+The main objectives of EchoSync Studio are:
+
+- To develop an AI-based lip synchronization application.
+- To integrate the pre-trained Wav2Lip model.
+- To provide an easy-to-use interface for uploading audio and video files.
+- To automatically synchronize facial lip movements with the supplied audio.
+- To handle differences between audio and video durations.
+- To generate an MP4 output that contains both audio and video.
+- To allow users to preview and download the final video.
+
+## 5. Project Features
+
+- **AI-Based Lip Synchronization:** Automatically adjusts lip movements according to the supplied audio.
 - **Video Upload:** Allows users to upload their own video files.
-- **Audio Upload:** Supports uploading external audio recordings.
-- **Sample Media:** Includes sample video and audio files for quick testing.
-- **Duration Management:** Provides options to trim audio to video length or repeat the video to match the full audio duration.
-- **Audio Normalization:** Converts the final audio into browser-compatible 48 kHz stereo AAC format.
-- **Video Preview:** Displays the generated synchronized video directly in the application.
-- **Download Output:** Allows users to download the final MP4 video.
-- **Local Processing:** Runs AI inference locally using Python and the Wav2Lip model.
-- **Output Validation:** Checks that the generated MP4 contains both audio and video streams before reporting success.
+- **Audio Upload:** Allows users to provide an audio track for synchronization.
+- **Sample Media:** Provides sample video and audio files for testing.
+- **Audio Trimming:** Trims audio to match the video duration when selected.
+- **Video Repetition:** Repeats the video when the audio is longer, helping retain the full audio.
+- **Automatic Processing:** Uses the Wav2Lip model to generate synchronized video.
+- **Video Preview:** Allows users to view the generated result.
+- **Download Option:** Allows users to download the final MP4 video.
+- **Output Validation:** Checks that the generated video contains both audio and video streams.
 
-## 🛠️ Technologies Used
+## 6. Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Backend programming |
-| Streamlit | Web interface |
-| Wav2Lip | AI lip synchronization |
+| Python | Main programming language |
+| Streamlit | Web application interface |
+| Wav2Lip | AI-based lip synchronization |
 | PyTorch | Deep learning framework |
-| OpenCV | Video processing |
-| FFmpeg | Audio and video conversion |
-| FFprobe | Media stream validation |
-| NumPy | Numerical processing |
+| OpenCV | Video and image processing |
+| FFmpeg | Audio and video processing |
+| FFprobe | Checking media information |
+| NumPy | Numerical operations |
+| SciPy | Audio processing support |
 
-## ⚙️ How It Works
+## 7. Frontend Architecture and Technologies
 
-EchoSync Studio follows a simple processing workflow:
+The frontend of EchoSync Studio is developed using **Streamlit**, a Python framework for building interactive web applications.
 
-1. **Input Selection:** The user uploads or selects a video and an audio file.
-2. **Media Validation:** The application checks the input files and their compatibility.
-3. **Preprocessing:** Audio and video are prepared for AI inference.
-4. **Face Detection:** The face-detection component identifies the face in the video frames.
-5. **Audio Processing:** The audio is converted into features required by the Wav2Lip model.
-6. **AI Inference:** Wav2Lip generates mouth movements corresponding to the supplied speech.
-7. **Video Generation:** The modified frames are combined to create a synchronized video.
-8. **Audio Integration:** The processed audio is embedded into the final video using FFmpeg.
-9. **Output Validation:** The application verifies that both audio and video streams are present.
-10. **Preview and Download:** Users can preview and download the generated MP4.
+It provides a simple interface through which users can interact with the lip-sync system.
 
-## 🔄 Audio and Video Duration Handling
+### Frontend Components
 
-The application provides two options when the supplied audio is longer than the source video:
+- Application title and project introduction.
+- Video file upload option.
+- Audio file upload option.
+- Sample media selection.
+- Audio and video duration handling options.
+- Processing controls.
+- Generated video preview.
+- Final video download option.
 
-**1. Trim Audio to Video Length**
-- Keeps the original video duration.
-- Trims the audio to match the video length.
-- Selected by default.
+### Frontend Workflow
 
-**2. Repeat Video to Audio Length**
-- Keeps the complete audio.
-- Repeats the source video until it covers the audio duration.
+1. The user opens the Streamlit application.
+2. The user uploads a video and an audio file or selects sample media.
+3. The user chooses the required duration-handling option.
+4. The application starts the processing workflow.
+5. The generated video is displayed for preview and download.
 
-The included sample video is approximately 5 seconds long, while the sample audio is approximately 4 minutes and 30 seconds long. Therefore, trimming the audio is the practical option for the sample demonstration.
+## 8. Backend Architecture and Technologies
 
-## 📂 Project Structure
+The backend is developed using Python. It manages media preparation, AI model execution, and final video generation.
+
+### Backend Components
+
+- **Media Input Handling:** Receives uploaded audio and video files.
+- **Media Preprocessing:** Prepares the input files for model inference.
+- **AI Model Execution:** Runs the Wav2Lip model.
+- **Audio Processing:** Handles audio trimming or video repetition according to the selected option.
+- **Video Generation:** Produces the synchronized video.
+- **Output Validation:** Uses FFprobe to verify the generated media streams.
+- **File Management:** Stores generated videos in the outputs folder.
+
+### Backend Workflow
+
+1. Receive the uploaded media files.
+2. Prepare the video and audio inputs.
+3. Apply the selected duration-handling method.
+4. Execute Wav2Lip inference.
+5. Process and combine the resulting video with the selected audio.
+6. Validate the generated MP4 file.
+7. Make the final video available to the frontend.
+
+## 9. Supabase Database Integration
+
+**Current Implementation: Not integrated.**
+
+The current version of EchoSync Studio does not use Supabase or any cloud database.
+
+The application processes uploaded files locally and stores generated videos in the project's output directory.
+
+Supabase may be integrated in future versions to support:
+
+- User profile storage.
+- User authentication.
+- Processing history.
+- Generated video details.
+- Cloud-based file management.
+
+## 10. Database Schema / Tables
+
+**Current Implementation: No database tables are used.**
+
+The application currently uses local folders to manage input and output media files.
+
+A possible future database design could include:
+
+| Table | Purpose |
+|---|---|
+| users | Stores user account information |
+| projects | Stores project details |
+| processing_history | Stores information about previous lip-sync tasks |
+| generated_videos | Stores generated video details and file references |
+
+These tables are proposed for future development and are not part of the current implementation.
+
+## 11. Authentication and Authorization
+
+**Current Implementation: Not implemented.**
+
+The current application does not include user registration, login, or role-based access control.
+
+Users can access the application directly through the Streamlit interface.
+
+Authentication and authorization can be added in future versions using Supabase Auth or another authentication service.
+
+## 12. API Endpoints and Documentation
+
+**Current Implementation: No separate REST API endpoints.**
+
+The current application uses Streamlit to handle user interaction and execute the Python backend workflow.
+
+The frontend directly invokes the application's Python processing functions. It does not currently expose separate REST API endpoints.
+
+A future version could introduce API endpoints for:
+
+- Uploading audio and video files.
+- Starting lip-sync processing.
+- Checking processing status.
+- Retrieving generated video details.
+- Downloading generated videos.
+
+## 13. AI Integration Details
+
+EchoSync Studio integrates the **Wav2Lip deep learning model** to synchronize lip movements with an audio track.
+
+### AI Model Used
+
+**Wav2Lip – Accurate Lip-Syncing**
+
+Wav2Lip is a deep learning model designed to generate lip movements that correspond to supplied speech audio.
+
+### How AI Integration Works
+
+1. The user supplies a video and an audio track.
+2. The application prepares the media files.
+3. The video frames and audio are passed through the Wav2Lip inference pipeline.
+4. The model analyzes the audio and facial information.
+5. It generates video frames with synchronized lip movements.
+6. The processed output is combined with the selected audio.
+7. The final synchronized MP4 video is generated.
+
+### AI Technologies
+
+- Wav2Lip deep learning model.
+- PyTorch for model execution.
+- OpenCV for video processing.
+- FFmpeg for audio and video conversion.
+
+### Important Notes
+
+- The project uses a pre-trained Wav2Lip model.
+- A clearly visible face generally produces better results.
+- Processing may take several minutes depending on the system and video duration.
+- The current application performs inference locally.
+
+## 14. Project Folder Structure
+
+The main project folders are organized as follows:
 
 ```text
 EchoSync-Studio/
@@ -81,55 +212,63 @@ EchoSync-Studio/
 ├── requirements.txt
 ├── README.md
 │
+├── models/
+│   └── Wav2Lip/
+│       ├── checkpoints/
+│       └── face_detection/
+│           └── detection/
+│               └── sfd/
+│
 ├── uploads/
 │   ├── sample_video.mp4
 │   └── sample_audio.wav
 │
 ├── outputs/
-│   └── generated_video.mp4
-│
-├── models/
-│   └── Wav2Lip/
-│       ├── checkpoints/
-│       ├── face_detection/
-│       └── inference.py
 │
 └── .venv/
 ```
 
-**Main Components:**
+**Folder Description:**
+
 - `app.py` – Main Streamlit application.
-- `requirements.txt` – Required Python dependencies.
-- `uploads/` – Contains sample and input media files.
-- `outputs/` – Stores generated synchronized videos.
-- `models/` – Contains the Wav2Lip model and face-detection files.
+- `requirements.txt` – Python dependencies.
+- `models/Wav2Lip/` – Wav2Lip model files and required checkpoints.
+- `uploads/` – Sample and uploaded media files.
+- `outputs/` – Generated lip-synchronized videos.
 - `.venv/` – Python virtual environment.
 
-## 💻 System Requirements
+*Note: This is a representative structure. Update the filenames and folders to match your actual repository.*
 
-- Python 3.10 or newer.
-- FFmpeg and FFprobe installed and available on PATH.
-- Wav2Lip model checkpoint.
-- Face-detection checkpoint.
-- Minimum 8 GB RAM recommended.
-- GPU recommended for faster inference; CPU processing is also supported.
+## 15. Installation and Setup Instructions
 
-## 🚀 Installation and Setup
+### Prerequisites
 
-**Step 1: Clone the Repository**
+Before running the project, install:
+
+- Python 3.10 or later.
+- FFmpeg and FFprobe.
+- Git.
+- Visual Studio Code (recommended).
+
+### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone YOUR_GITHUB_REPOSITORY_LINK
+```
+
+### Step 2: Open the Project Folder
+
+```bash
 cd EchoSync-Studio
 ```
 
-**Step 2: Create a Virtual Environment**
+### Step 3: Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-**Step 3: Activate the Environment**
+### Step 4: Activate the Virtual Environment
 
 For macOS/Linux:
 
@@ -143,128 +282,169 @@ For Windows:
 .venv\Scripts\activate
 ```
 
-**Step 4: Install Dependencies**
+### Step 5: Upgrade pip
 
 ```bash
 python -m pip install --upgrade pip
+```
+
+### Step 6: Install Dependencies
+
+```bash
 python -m pip install -r requirements.txt
 ```
 
-**Step 5: Install FFmpeg**
+### Step 7: Download Required Model Checkpoints
 
-For macOS:
+Place the required pre-trained Wav2Lip checkpoint and face-detection model files in their respective directories:
 
-```bash
-brew install ffmpeg
-```
+- `models/Wav2Lip/checkpoints/`
+- `models/Wav2Lip/face_detection/detection/sfd/`
 
-For Ubuntu/Linux:
+Make sure the required model files are present before running inference.
 
-```bash
-sudo apt install ffmpeg
-```
+### Step 8: Install FFmpeg
 
-For Windows, install FFmpeg and add it to the system PATH.
-
-Verify the installation:
+Install FFmpeg using the appropriate method for your operating system and verify:
 
 ```bash
 ffmpeg -version
+```
+
+```bash
 ffprobe -version
 ```
 
-**Step 6: Configure Model Checkpoints**
-
-Place the required Wav2Lip and face-detection checkpoint files in their respective directories inside `models/Wav2Lip/`.
-
-## ▶️ Run the Application
-
-Start the Streamlit application using:
+### Step 9: Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-Open the local URL displayed in the terminal, usually:
+The application will open in your browser. If it does not open automatically, use:
 
 ```text
 http://localhost:8501
 ```
 
-## 📽️ How to Use
+## 16. Environment Variables Configuration
 
-1. Open the EchoSync Studio web application.
-2. Select a sample video or upload your own video.
-3. Select a sample audio or upload an audio file.
-4. Choose the required audio and video duration option.
-5. Start the lip synchronization process.
-6. Wait for the Wav2Lip model to complete inference.
-7. Preview the generated synchronized video.
-8. Download the final MP4 output.
+**Current Implementation: No environment variables are required for the basic local application.**
 
-## 📁 Output
+The current project does not require Supabase credentials, API keys, or database connection strings.
 
-Generated videos are saved in the `outputs/` directory.
+If cloud storage, authentication, or external APIs are added in the future, sensitive configuration values should be stored in environment variables or Streamlit secrets.
 
-The final MP4 contains:
-- Processed video frames with AI-generated lip movements.
-- The selected audio track.
-- Normalized 48 kHz stereo AAC audio.
+Example future configuration:
 
-The application validates the generated file to ensure that both audio and video streams are available.
+```env
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_KEY=your_supabase_key
+```
 
-## ⚠️ Limitations
+Do not upload real secret keys or passwords to a public GitHub repository.
 
-- Inference can take several minutes on a CPU.
-- A clearly visible face is recommended for better results.
-- Multiple faces or obstructed faces may affect synchronization quality.
-- Processing time depends on video length, resolution, and hardware.
-- Correct model checkpoints and FFmpeg installation are required.
-- The generated lip movements may not always be perfectly accurate.
+## 17. Application Screenshots
 
-## 🔮 Future Enhancements
+Add screenshots of your actual application in this section.
 
-- GPU acceleration for faster processing.
-- Support for multiple face selection.
-- Real-time lip synchronization.
-- Improved user interface and processing progress indicators.
-- Support for additional audio and video formats.
-- Cloud-based processing and deployment.
-- Generation history and output management.
+Suggested screenshots:
 
-## 🎓 Learning Outcomes
+1. **Home Page:** Displays the EchoSync Studio interface.
+2. **Media Upload Page:** Shows video and audio upload options.
+3. **Processing Page:** Shows the application during AI processing.
+4. **Generated Video Preview:** Displays the final synchronized video.
+5. **Download Section:** Shows the option to download the generated MP4.
 
-This project provides practical experience in:
+Example Markdown:
 
-- Artificial Intelligence and Deep Learning.
-- Pre-trained model integration.
-- Computer Vision and face detection.
-- Audio and video processing.
-- Python application development.
-- Streamlit web development.
-- FFmpeg media conversion.
-- Frontend and backend integration.
+```markdown
+### Home Page
+![Home Page](screenshots/home.png)
 
-## 🏁 Conclusion
+### Media Upload
+![Media Upload](screenshots/upload.png)
 
-EchoSync Studio demonstrates the practical application of artificial intelligence in multimedia processing. By integrating the Wav2Lip deep learning model with a Streamlit web interface, the application simplifies the process of synchronizing facial lip movements with an external audio track.
+### Generated Video
+![Generated Video](screenshots/output.png)
+```
 
-It provides an easy-to-use solution for uploading media, performing AI-based lip synchronization, previewing generated videos, and downloading the final output.
+Create a `screenshots/` folder in your project and add your actual screenshots before submitting the README.
 
-The project highlights how deep learning, computer vision, and web technologies can work together to develop useful real-world applications.
+## 18. Deployment Details
 
-## 📚 References
+The current application is designed to run locally using Streamlit.
 
-- [Wav2Lip – GitHub Repository](https://github.com/Rudrabha/Wav2Lip)
-- [Streamlit Documentation](https://docs.streamlit.io/)
-- [PyTorch Documentation](https://pytorch.org/docs/)
-- [OpenCV Documentation](https://docs.opencv.org/)
-- [FFmpeg Documentation](https://ffmpeg.org/documentation.html)
+### Local Deployment
 
----
+Run the following command:
 
-**Project Name:** EchoSync Studio  
-**Project Type:** AI / Deep Learning / Computer Vision  
-**Programming Language:** Python  
-**Frontend:** Streamlit  
-**AI Model:** Wav2Lip
+```bash
+streamlit run app.py
+```
+
+The application can then be accessed through the local browser address:
+
+```text
+http://localhost:8501
+```
+
+### Public Deployment
+
+The project can be prepared for public deployment using a suitable hosting platform that supports Python and the required model dependencies.
+
+Deployment should account for:
+
+- Python and package versions.
+- FFmpeg installation.
+- Wav2Lip model checkpoints.
+- Storage requirements.
+- Processing time and available CPU/GPU resources.
+
+**Note:** A localhost address is accessible only on the local machine or its accessible network. It is not a public website link.
+
+## 19. Future Enhancements
+
+The following improvements can be added in future versions:
+
+- User registration and login.
+- Supabase database integration.
+- Cloud storage for generated videos.
+- Processing history for registered users.
+- Support for more audio and video formats.
+- Faster inference using GPU acceleration.
+- Improved processing progress indicators.
+- Batch video processing.
+- Multiple face detection and selection.
+- Public cloud deployment.
+- REST API integration for external applications.
+
+## 20. References and Documentation
+
+The following resources were used or are relevant to the development of this project:
+
+1. **Wav2Lip GitHub Repository:**  
+   https://github.com/Rudrabha/Wav2Lip
+
+2. **Streamlit Documentation:**  
+   https://docs.streamlit.io/
+
+3. **PyTorch Documentation:**  
+   https://pytorch.org/docs/
+
+4. **OpenCV Documentation:**  
+   https://docs.opencv.org/
+
+5. **FFmpeg Documentation:**  
+   https://ffmpeg.org/documentation.html
+
+6. **Python Documentation:**  
+   https://docs.python.org/3/
+
+## Conclusion
+
+EchoSync Studio demonstrates how artificial intelligence and deep learning can be used to automate lip synchronization in videos.
+
+By integrating the Wav2Lip model with a Streamlit-based interface, the project provides a simple way to upload media, process it, preview the result, and download a synchronized video.
+
+This project helped develop practical knowledge of Python programming, deep learning, computer vision, audio-video processing, and AI application development.
